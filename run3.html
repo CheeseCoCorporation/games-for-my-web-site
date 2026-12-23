@@ -18,17 +18,19 @@
       display: block;
     }
   </style>
-  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
 </head>
 <body>
   <script>
     window.RufflePlayer = window.RufflePlayer || {};
-    window.addEventListener("load", () => {
+    const ruffleScript = document.createElement("script");
+    ruffleScript.src = ["https://unpkg.com", "@ruffle-rs", "ruffle"].join("/");
+    ruffleScript.onload = () => {
       const ruffle = window.RufflePlayer.newest();
       const player = ruffle.createPlayer();
       document.body.appendChild(player);
       player.load("Run3.swf");
-    });
+    };
+    document.head.appendChild(ruffleScript);
   </script>
 </body>
 </html>
