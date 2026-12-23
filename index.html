@@ -37,19 +37,22 @@
       background: rgba(50, 50, 50, 0.95);
     }
   </style>
-  <script src="https://unpkg.com"></script>
 </head>
 <body>
   <button id="fs-btn" title="Toggle Fullscreen">⛶ Fullscreen</button>
 
   <script>
     window.RufflePlayer = window.RufflePlayer || {};
-    window.addEventListener("load", () => {
+
+    const ruffleScript = document.createElement("script");
+    ruffleScript.src = ["https://unpkg.com", "@ruffle-rs", "ruffle"].join("/");
+    ruffleScript.onload = () => {
       const ruffle = window.RufflePlayer.newest();
       const player = ruffle.createPlayer();
       document.body.appendChild(player);
       player.load("papaspizzeria_v2.swf");
-    });
+    };
+    document.head.appendChild(ruffleScript);
 
     const fsBtn = document.getElementById("fs-btn");
     fsBtn.addEventListener("click", () => {
